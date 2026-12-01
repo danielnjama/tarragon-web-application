@@ -110,3 +110,5 @@
     if (Math.abs(dx) > 50) (dx < 0 ? next : prev)();
   }, { passive: true });
 })();
+
+//trigger
