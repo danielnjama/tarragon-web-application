@@ -1,0 +1,6 @@
+Django
+django-environ
+django-jazzmin
+Pillow
+whitenoise
+PyMySQL

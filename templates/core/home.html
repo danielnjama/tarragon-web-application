@@ -1,0 +1,135 @@
+{% extends "base.html" %}
+
+{% block title %}{{ SITE.name }} | Cranes, Forklifts, Container Sales &amp; Recovery in Eldoret{% endblock %}
+{% block meta_description %}Crane and forklift services, container sales, heavy machinery loading and offloading, and breakdown recovery and towing from our Eldoret base. Get a free quote today.{% endblock %}
+{% block og_title %}{{ SITE.name }}{% endblock %}
+{% block og_description %}Cranes, forklifts, container sales and logistics support from Eldoret.{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+  <div class="container hero-inner">
+    <p class="eyebrow eyebrow-light">Eldoret &middot; Kenya</p>
+    <h1>Cranes, forklifts and container logistics that keep your site moving.</h1>
+    <p class="hero-lead">Reliable lifting, loading and offloading, container sales and breakdown recovery, delivered by a team that shows up on time and works safely.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="{% url 'contact' %}">Get a free quote</a>
+      <a class="btn btn-ghost" href="{% url 'services:list' %}">Our services</a>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container split">
+    <div>
+      <p class="eyebrow">About us</p>
+      <h2>An Eldoret team you can rely on for heavy work</h2>
+      <p>We are an Eldoret-based company offering crane and forklift solutions, container sales, and loading and offloading for businesses that depend on fast, dependable equipment.</p>
+      <p>Every job starts with understanding what you need to move, where it needs to go, and the safest way to get it there. We then bring the right equipment and the people to do it well.</p>
+      <p><a class="read-more" href="{% url 'portfolio:list' %}">See our completed projects <span aria-hidden="true">&rarr;</span></a></p>
+    </div>
+    <ul class="stat-list" aria-label="What we do">
+      <li><strong>Cranes</strong><span>Mobile, tower and overhead cranes for industrial work</span></li>
+      <li><strong>Forklifts</strong><span>Electric and diesel units for every material handling need</span></li>
+      <li><strong>Containers</strong><span>Durable, secure containers for storage and transport</span></li>
+      <li><strong>24/7 recovery</strong><span>Breakdown recovery and towing when you need it most</span></li>
+    </ul>
+  </div>
+</section>
+
+{% if bookmarks %}
+<section class="section section-tint">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Recent work</p>
+        <h2>Seen on site</h2>
+      </div>
+      <a class="read-more" href="{% url 'gallery' %}">View the full gallery <span aria-hidden="true">&rarr;</span></a>
+    </div>
+    <div class="bookmark-grid">
+      {% for item in bookmarks %}
+        <a class="bookmark-tile" href="{{ item.link }}">
+          <img src="{{ item.url }}" alt="{{ item.alt }}" loading="lazy" decoding="async">
+          <span>{{ item.caption }}</span>
+        </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<section class="section" id="services">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Our services</p>
+        <h2>What we do</h2>
+      </div>
+      <a class="read-more" href="{% url 'services:list' %}">All services <span aria-hidden="true">&rarr;</span></a>
+    </div>
+    <div class="card-grid">
+      {% for service in services %}
+        <article class="card service-card">
+          <div class="card-body">
+            <h3><a href="{{ service.get_absolute_url }}">{{ service.title }}</a></h3>
+            <p>{{ service.short_description }}</p>
+            <a class="read-more" href="{{ service.get_absolute_url }}">Read more <span aria-hidden="true">&rarr;</span><span class="sr-only"> about {{ service.title }}</span></a>
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% if featured_projects %}
+<section class="section section-tint">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Latest work</p>
+        <h2>Recent projects</h2>
+      </div>
+      <a class="read-more" href="{% url 'portfolio:list' %}">All projects <span aria-hidden="true">&rarr;</span></a>
+    </div>
+    <div class="card-grid">
+      {% for project in featured_projects %}
+        {% include "partials/project_card.html" %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<section class="section">
+  <div class="container">
+    <p class="eyebrow">Why choose us</p>
+    <h2>Expertise, quality, and reliability on every job</h2>
+    <div class="why-grid">
+      <div><h3>Expertise</h3><p>Our team brings experience to every project, so you get sound advice and practical solutions.</p></div>
+      <div><h3>Quality</h3><p>We keep our equipment and services to high standards of safety and performance.</p></div>
+      <div><h3>Customer focus</h3><p>We listen first, then tailor the job to your site, your schedule and your budget.</p></div>
+      <div><h3>Reliability</h3><p>We deliver on what we promise and support your operations from start to finish.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-dark" id="contact">
+  <div class="container cta-grid">
+    <div>
+      <p class="eyebrow eyebrow-light">Don't know where to start?</p>
+      <h2>Tell us what needs to move.</h2>
+      <p>Send us the details and we will come back with a clear quote. For urgent breakdowns, call us now.</p>
+      <p class="contact-lines">
+        <a href="tel:+{{ SITE.phone_link }}">{{ SITE.phone }}</a>
+        <a href="mailto:{{ SITE.email }}">{{ SITE.email }}</a>
+      </p>
+    </div>
+    <div>
+      {% if CONTACT_FORM_ENABLED %}
+        <a class="btn btn-primary" href="{% url 'contact' %}">Open the quote form</a>
+      {% endif %}
+    </div>
+  </div>
+</section>
+{% endblock %}

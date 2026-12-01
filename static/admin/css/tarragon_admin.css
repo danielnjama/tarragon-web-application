@@ -1,0 +1,78 @@
+/* Tarragon admin theme: charcoal, safety-yellow and signal-orange.
+   Palette: charcoal #1B1F24 | sidebar #23282E | safety #FFB400 | signal #E35D1F | concrete #EEF0F2 */
+
+.main-header.navbar,
+.navbar-dark.navbar {
+  background: #1B1F24 !important;
+  border-bottom: 3px solid #FFB400 !important;
+}
+.main-sidebar,
+.sidebar-dark-warning .main-sidebar {
+  background: #23282E !important;
+}
+.brand-link {
+  background: #1B1F24 !important;
+  border-bottom: 1px solid #2A3038 !important;
+}
+.nav-sidebar .nav-link.active,
+.nav-sidebar .nav-link:hover {
+  background: #FFB400 !important;
+  color: #1B1F24 !important;
+}
+.nav-sidebar .nav-link.active p,
+.nav-sidebar .nav-link:hover p {
+  color: #1B1F24 !important;
+}
+.content-wrapper {
+  background: #EEF0F2 !important;
+}
+.card-primary.card-outline,
+.card-warning.card-outline {
+  border-top-color: #FFB400 !important;
+}
+.card-header {
+  border-bottom: 2px solid #FFB400 !important;
+}
+.btn-warning,
+.btn-primary {
+  background: #FFB400 !important;
+  border-color: #FFB400 !important;
+  color: #1B1F24 !important;
+  font-weight: 700;
+}
+.btn-warning:hover,
+.btn-primary:hover {
+  background: #E09A00 !important;
+  border-color: #E09A00 !important;
+}
+.btn-danger {
+  background: #B42318 !important;
+  border-color: #B42318 !important;
+}
+a {
+  color: #B34D16;
+}
+a:hover {
+  color: #E35D1F;
+}
+.page-link {
+  color: #1B1F24;
+}
+.page-item.active .page-link {
+  background: #1B1F24;
+  border-color: #1B1F24;
+}
+.badge-warning {
+  background: #FFB400;
+  color: #1B1F24;
+}
+.custom-control-input:checked ~ .custom-control-label::before,
+.custom-checkbox .custom-control-input:checked ~ .custom-control-label::before {
+  background-color: #FFB400;
+  border-color: #FFB400;
+}
+.form-control:focus,
+.select2-container--focus .select2-selection {
+  border-color: #FFB400 !important;
+  box-shadow: 0 0 0 0.15rem rgba(255, 180, 0, 0.3) !important;
+}

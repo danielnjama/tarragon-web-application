@@ -1,0 +1,11 @@
+<article class="card project-card">
+  <a href="{{ project.get_absolute_url }}" class="card-media">
+    <img src="{{ project.cover_image.url }}" alt="{{ project.cover_alt }}" loading="lazy" decoding="async">
+  </a>
+  <div class="card-body">
+    <p class="eyebrow">{{ project.category.name }}</p>
+    <h3><a href="{{ project.get_absolute_url }}">{{ project.title }}</a></h3>
+    <p>{{ project.summary }}</p>
+    <a class="read-more" href="{{ project.get_absolute_url }}">Read more <span aria-hidden="true">&rarr;</span><span class="sr-only"> about {{ project.title }}</span></a>
+  </div>
+</article>

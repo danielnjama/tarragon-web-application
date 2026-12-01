@@ -1,0 +1,12 @@
+<figure class="gallery-item gallery-video">
+  {% if item.embed %}
+    <div class="video-frame">
+      <iframe src="{{ item.embed }}" title="{{ item.caption }}" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+    </div>
+  {% elif item.url %}
+    <a class="video-placeholder" href="{{ item.url }}" target="_blank" rel="noopener">Watch video</a>
+  {% else %}
+    <div class="video-placeholder"><span>Video coming soon</span></div>
+  {% endif %}
+  <figcaption>{{ item.caption }} &middot; <a href="{{ item.project.get_absolute_url }}">View project</a></figcaption>
+</figure>

@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+
+{% block title %}{{ project.title }} | {{ SITE.name }}{% endblock %}
+{% block meta_description %}{{ project.summary }}{% endblock %}
+{% block og_title %}{{ project.title }} | {{ SITE.name }}{% endblock %}
+{% block og_description %}{{ project.summary }}{% endblock %}
+{% block og_image %}<meta property="og:image" content="{{ SITE.url }}{{ project.cover_image.url }}">{% endblock %}
+
+{% block jsonld %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CreativeWork",
+  "name": "{{ project.title|escapejs }}",
+  "description": "{{ project.summary|escapejs }}",
+  "image": "{{ SITE.url }}{{ project.cover_image.url }}",
+  "creator": {"@type": "Organization", "name": "{{ SITE.name|escapejs }}"}
+}
+</script>
+{% endblock %}
+
+{% block content %}
+<nav class="breadcrumbs container" aria-label="Breadcrumb">
+  <a href="{% url 'home' %}">Home</a> / <a href="{% url 'portfolio:list' %}">Portfolio</a> / <a href="{{ project.category.get_absolute_url }}">{{ project.category.name }}</a>
+</nav>
+
+<section class="project-hero">
+  <img src="{{ project.cover_image.url }}" alt="{{ project.cover_alt }}" decoding="async">
+  <div class="project-hero-text container">
+    <p class="eyebrow eyebrow-light">{{ project.category.name }}</p>
+    <h1>{{ project.title }}</h1>
+    <p class="hero-lead">{{ project.summary }}</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container article-layout">
+    <div class="prose">
+      {% for paragraph in paragraphs %}
+        <p>{{ paragraph|linebreaksbr }}</p>
+      {% endfor %}
+
+      {% if gallery %}
+        <h2>Photos and videos</h2>
+        <div class="gallery-grid">
+          {% for media in gallery %}
+            {% if media.kind == "image" %}
+              <figure class="gallery-item">
+                <a href="{{ media.image.url }}" class="lightbox-trigger" data-caption="{{ media.caption }}">
+                  <img src="{{ media.image.url }}" alt="{{ media.alt_text|default:project.title }}" loading="lazy" decoding="async">
+                </a>
+                {% if media.caption %}<figcaption>{{ media.caption }}</figcaption>{% endif %}
+              </figure>
+            {% else %}
+              <figure class="gallery-item gallery-video">
+                {% if media.embed_url %}
+                  <div class="video-frame"><iframe src="{{ media.embed_url }}" title="{{ media.caption|default:project.title }}" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+                {% else %}
+                  <div class="video-placeholder"><span>Video coming soon</span></div>
+                {% endif %}
+                {% if media.caption %}<figcaption>{{ media.caption }}</figcaption>{% endif %}
+              </figure>
+            {% endif %}
+          {% endfor %}
+        </div>
+      {% endif %}
+    </div>
+
+    <aside class="sidebar-cta">
+      <h2 class="h3">Project details</h2>
+      <dl class="details">
+        {% if project.location %}<dt>Location</dt><dd>{{ project.location }}</dd>{% endif %}
+        {% if project.client_name %}<dt>Client</dt><dd>{{ project.client_name }}</dd>{% endif %}
+        {% if project.completed_on %}<dt>Completed</dt><dd>{{ project.completed_on|date:"F Y" }}</dd>{% endif %}
+        <dt>Category</dt><dd><a href="{{ project.category.get_absolute_url }}">{{ project.category.name }}</a></dd>
+      </dl>
+      {% if services %}
+        <p class="small">Services used:
+          {% for service in services %}<a href="{{ service.get_absolute_url }}">{{ service.title }}</a>{% if not forloop.last %}, {% endif %}{% endfor %}
+        </p>
+      {% endif %}
+      <a class="btn btn-primary btn-block" href="{% url 'contact' %}">Request a similar job</a>
+    </aside>
+  </div>
+</section>
+
+{% if related %}
+<section class="section section-tint">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">More {{ project.category.name|lower }}</p>
+        <h2>Related projects</h2>
+      </div>
+    </div>
+    <div class="card-grid">
+      {% for item in related %}
+        {% include "partials/project_card.html" with project=item %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+{% endblock %}

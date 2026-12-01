@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block title %}Gallery | {{ SITE.name }}{% endblock %}
+{% block meta_description %}Photos and videos from our crane, forklift, container, loading and recovery jobs.{% endblock %}
+{% block og_title %}Gallery | {{ SITE.name }}{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <p class="eyebrow eyebrow-light">Gallery</p>
+    <h1>{% if active_category %}{{ active_category.name }}{% else %}Photos and videos from the field{% endif %}</h1>
+    <p class="hero-lead">Every photo and video from our projects, in one place. Click a photo to enlarge it.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <nav class="filter-bar" aria-label="Filter gallery by category">
+      <a class="chip {% if not active_category %}is-active{% endif %}" href="{% url 'gallery' %}">All</a>
+      {% for category in categories %}
+        <a class="chip {% if active_category == category %}is-active{% endif %}" href="{% url 'gallery' %}?category={{ category.slug }}">{{ category.name }}</a>
+      {% endfor %}
+    </nav>
+
+    <div class="gallery-grid">
+      {% for item in page_obj %}
+        {% if item.kind == "video" %}
+          {% include "partials/video_card.html" %}
+        {% else %}
+          <figure class="gallery-item">
+            <a href="{{ item.url }}" class="lightbox-trigger" data-caption="{{ item.caption }}">
+              <img src="{{ item.url }}" alt="{{ item.alt }}" loading="lazy" decoding="async">
+            </a>
+            <figcaption>{{ item.caption }} &middot; <a href="{{ item.project.get_absolute_url }}">View project</a></figcaption>
+          </figure>
+        {% endif %}
+      {% empty %}
+        <p>Gallery items will appear here as we add projects.</p>
+      {% endfor %}
+    </div>
+
+    {% if page_obj.has_other_pages %}
+      <nav class="pagination" aria-label="Pages">
+        {% if page_obj.has_previous %}<a href="?{% if active_category %}category={{ active_category.slug }}&amp;{% endif %}page={{ page_obj.previous_page_number }}">&larr; Previous</a>{% endif %}
+        <span>Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
+        {% if page_obj.has_next %}<a href="?{% if active_category %}category={{ active_category.slug }}&amp;{% endif %}page={{ page_obj.next_page_number }}">Next &rarr;</a>{% endif %}
+      </nav>
+    {% endif %}
+  </div>
+</section>
+
+<div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Photo viewer">
+  <button class="lightbox-close" type="button" aria-label="Close">&times;</button>
+  <img alt="">
+  <p class="lightbox-caption"></p>
+</div>
+{% endblock %}

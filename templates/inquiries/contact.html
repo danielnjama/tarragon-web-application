@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block title %}Contact &amp; Free Quote | {{ SITE.name }}{% endblock %}
+{% block meta_description %}Request a free quote for crane, forklift, container, loading and offloading, or breakdown recovery services in Eldoret and across Kenya.{% endblock %}
+{% block og_title %}Contact &amp; Free Quote | {{ SITE.name }}{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <p class="eyebrow eyebrow-light">Contact</p>
+    <h1>Request a free quote</h1>
+    <p class="hero-lead">Tell us what needs lifting, moving or recovering, and we will come back to you with clear next steps.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container contact-layout">
+    <div>
+      {% if CONTACT_FORM_ENABLED and form %}
+        {% include "partials/inquiry_form.html" %}
+      {% else %}
+        <div class="card card-body">
+          <h2 class="h3">Get in touch</h2>
+          <p>Please call or email us and we will get back to you.</p>
+        </div>
+      {% endif %}
+    </div>
+
+    <aside class="contact-card">
+      <h2 class="h3">Visit or call us</h2>
+      <p><strong>Head office</strong><br>{{ SITE.address }}</p>
+      <p><strong>Phone</strong><br><a href="tel:+{{ SITE.phone_link }}">{{ SITE.phone }}</a></p>
+      <p><strong>Email</strong><br><a href="mailto:{{ SITE.email }}">{{ SITE.email }}</a></p>
+      {% if SITE.whatsapp %}
+        <p><a class="btn btn-outline btn-block" href="https://wa.me/{{ SITE.whatsapp }}" target="_blank" rel="noopener">Chat on WhatsApp</a></p>
+      {% endif %}
+    </aside>
+  </div>
+</section>
+{% endblock %}

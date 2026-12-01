@@ -1,0 +1,23 @@
+# Place this file as .htaccess inside the media folder (public_html/media/).
+# Lets browsers and CDNs cache uploaded photos for 30 days, so repeat visits load faster.
+# Requires mod_expires and mod_deflate (enabled on most cPanel hosts; harmless if missing).
+
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType image/jpeg "access plus 30 days"
+  ExpiresByType image/png "access plus 30 days"
+  ExpiresByType image/webp "access plus 30 days"
+</IfModule>
+
+<IfModule mod_headers.c>
+  <FilesMatch "\.(jpe?g|png|webp|gif)$">
+    Header set Cache-Control "public, max-age=2592000"
+  </FilesMatch>
+</IfModule>
+
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/css application/javascript image/svg+xml
+</IfModule>
+
+# Do not list folder contents
+Options -Indexes

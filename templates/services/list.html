@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block title %}Our Services | {{ SITE.name }}{% endblock %}
+{% block meta_description %}Crane, forklift, container sales, loading and offloading, breakdown recovery and towing, and logistics services from our Eldoret base.{% endblock %}
+{% block og_title %}Our Services | {{ SITE.name }}{% endblock %}
+{% block og_description %}Crane, forklift, container and logistics services.{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <p class="eyebrow eyebrow-light">Services</p>
+    <h1>Crane, forklift and logistics services</h1>
+    <p class="hero-lead">Choose a service below to see what we offer and how we work, or request a quote and we will advise you.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="card-grid">
+      {% for service in services %}
+        <article class="card service-card">
+          {% if service.cover_image %}
+            <a href="{{ service.get_absolute_url }}" class="card-media"><img src="{{ service.cover_image.url }}" alt="{{ service.cover_alt|default:service.title }}" loading="lazy" decoding="async"></a>
+          {% endif %}
+          <div class="card-body">
+            <h2 class="h3"><a href="{{ service.get_absolute_url }}">{{ service.title }}</a></h2>
+            <p>{{ service.short_description }}</p>
+            <a class="read-more" href="{{ service.get_absolute_url }}">Read more <span aria-hidden="true">&rarr;</span><span class="sr-only"> about {{ service.title }}</span></a>
+          </div>
+        </article>
+      {% empty %}
+        <p>Our services will be listed here shortly.</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section section-dark">
+  <div class="container cta-grid">
+    <div>
+      <h2>Not sure which service you need?</h2>
+      <p>Describe the job and we will recommend the right equipment and the right team.</p>
+    </div>
+    <div><a class="btn btn-primary" href="{% url 'contact' %}">Get a free quote</a></div>
+  </div>
+</section>
+{% endblock %}

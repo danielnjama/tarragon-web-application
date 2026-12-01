@@ -1,0 +1,58 @@
+<form method="post" action="{% url 'contact' %}" class="inquiry-form" novalidate>
+  {% csrf_token %}
+  {% if form.non_field_errors %}
+    <div class="alert alert-error" role="alert">{{ form.non_field_errors|join:" " }}</div>
+  {% endif %}
+
+  <div class="form-grid">
+    <div class="field">
+      <label for="{{ form.kind.id_for_label }}">What do you need?</label>
+      {{ form.kind }}
+    </div>
+
+    <div class="field">
+      <label for="{{ form.name.id_for_label }}">Full name *</label>
+      {{ form.name }}
+      {{ form.name.errors }}
+    </div>
+
+    <div class="field">
+      <label for="{{ form.email.id_for_label }}">Email *</label>
+      {{ form.email }}
+      {{ form.email.errors }}
+    </div>
+
+    <div class="field">
+      <label for="{{ form.phone.id_for_label }}">Phone / WhatsApp</label>
+      {{ form.phone }}
+      {{ form.phone.errors }}
+    </div>
+
+    <div class="field field-wide">
+      <label for="{{ form.service_interest.id_for_label }}">Service you need</label>
+      {{ form.service_interest }}
+      {{ form.service_interest.errors }}
+    </div>
+
+    <div class="field field-wide">
+      <label for="{{ form.message.id_for_label }}">Tell us about the job *</label>
+      {{ form.message }}
+      {{ form.message.errors }}
+    </div>
+
+    {% if CAPTCHA_ENABLED %}
+      <div class="field">
+        <label for="{{ form.human_answer.id_for_label }}">Human check: {{ form.captcha_question }}</label>
+        {{ form.human_answer }}
+        {{ form.human_token }}
+        {{ form.human_answer.errors }}
+      </div>
+    {% endif %}
+  </div>
+
+  {# Honeypot: hidden from people, bots fill it in. #}
+  <div class="hp" aria-hidden="true">{{ form.website }}</div>
+
+  <button type="submit" class="btn btn-primary">Send my request</button>
+  <p class="form-note">We reply within one working day. For urgent breakdowns, call or WhatsApp us.</p>
+</form>
