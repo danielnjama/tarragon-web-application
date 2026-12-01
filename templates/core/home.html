@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% load static %}
 
 {% block title %}{{ SITE.name }} | Cranes, Forklifts, Container Sales &amp; Recovery in Eldoret{% endblock %}
 {% block meta_description %}Crane and forklift services, container sales, heavy machinery loading and offloading, and breakdown recovery and towing from our Eldoret base. Get a free quote today.{% endblock %}
@@ -8,6 +9,8 @@
 {% block content %}
 
 <section class="hero">
+  {# Cover image. Currently a PLACEHOLDER. Replace the file in static/img/hero-placeholder.jpg, or switch to an admin-uploaded image later. #}
+  <img class="hero-media" src="{% static 'img/hero-placeholder.jpg' %}" alt="" width="1920" height="1080" fetchpriority="high" decoding="async">
   <div class="container hero-inner">
     <p class="eyebrow eyebrow-light">Eldoret &middot; Kenya</p>
     <h1>Cranes, forklifts and container logistics that keep your site moving.</h1>
@@ -22,6 +25,9 @@
 <section class="section">
   <div class="container split">
     <div>
+      <figure class="about-media">
+        <img src="{% static 'img/about-photo.jpg' %}" alt="Tarragon Automation Hub team and equipment in Eldoret" width="1200" height="900" loading="lazy" decoding="async">
+      </figure>
       <p class="eyebrow">About us</p>
       <h2>An Eldoret team you can rely on for heavy work</h2>
       <p>We are an Eldoret-based company offering crane and forklift solutions, container sales, and loading and offloading for businesses that depend on fast, dependable equipment.</p>
