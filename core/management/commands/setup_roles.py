@@ -15,6 +15,7 @@ from django.core.management.base import BaseCommand
 
 EDITABLE = [
     ("services", "service"),
+    ("services", "serviceimage"),
     ("portfolio", "category"),
     ("portfolio", "project"),
     ("portfolio", "projectmedia"),

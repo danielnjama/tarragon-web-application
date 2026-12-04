@@ -8,9 +8,12 @@
 
 {% block content %}
 
-<section class="hero">
-  {# Cover image. Currently a PLACEHOLDER. Replace the file in static/img/hero-placeholder.jpg, or switch to an admin-uploaded image later. #}
-  <img class="hero-media" src="{% static 'img/hero-placeholder.jpg' %}" alt="" width="1920" height="1080" fetchpriority="high" decoding="async">
+<section class="hero" data-slideshow data-interval="6000">
+  {# Cover slideshow: four slides that cycle. Each slide points to a file in static/img/. Replace the four src paths with four different photos. #}
+  <img class="hero-media slide is-active" src="{% static 'img/hero-placeholder.jpg' %}" alt="Crane and container work in Eldoret" width="1920" height="1080" fetchpriority="high" decoding="async">
+  <img class="hero-media slide" src="{% static 'img/hero-placeholder.jpg' %}" alt="Forklift and material handling" width="1920" height="1080" loading="lazy" decoding="async">
+  <img class="hero-media slide" src="{% static 'img/hero-placeholder.jpg' %}" alt="Breakdown recovery and towing" width="1920" height="1080" loading="lazy" decoding="async">
+  <img class="hero-media slide" src="{% static 'img/hero-placeholder.jpg' %}" alt="Heavy machinery loading and offloading" width="1920" height="1080" loading="lazy" decoding="async">
   <div class="container hero-inner">
     <p class="eyebrow eyebrow-light">Eldoret &middot; Kenya</p>
     <h1>Cranes, forklifts and container logistics that keep your site moving.</h1>
@@ -25,9 +28,12 @@
 <section class="section">
   <div class="container split">
     <div>
-      <figure class="about-media">
-        {# PLACEHOLDER photo. Replace static/img/about-placeholder.jpg with a real photo of your team or equipment. #}
-        <img src="{% static 'img/about-photo.jpg' %}" alt="Tarragon Automation Hub team and equipment in Eldoret" width="1200" height="900" loading="lazy" decoding="async">
+      {# About slideshow: four slides that cycle. Replace the four src paths with four different photos. #}
+      <figure class="about-media slideshow" data-slideshow data-interval="4500">
+        <img class="slide is-active" src="{% static 'img/about-photo.jpg' %}" alt="Tarragon Automation Hub team and equipment in Eldoret" width="1200" height="900" loading="lazy" decoding="async">
+        <img class="slide" src="{% static 'img/about-placeholder.jpg' %}" alt="Tarragon Automation Hub team and equipment in Eldoret" width="1200" height="900" loading="lazy" decoding="async">
+        <img class="slide" src="{% static 'img/about-photo.jpg' %}" alt="Tarragon Automation Hub team and equipment in Eldoret" width="1200" height="900" loading="lazy" decoding="async">
+        <img class="slide" src="{% static 'img/about-photo.jpg' %}" alt="Tarragon Automation Hub team and equipment in Eldoret" width="1200" height="900" loading="lazy" decoding="async">
       </figure>
       <p class="eyebrow">About us</p>
       <h2>An Eldoret team you can rely on for heavy work</h2>

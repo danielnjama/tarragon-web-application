@@ -39,6 +39,12 @@ COMPANY_EMAIL = env("COMPANY_EMAIL", default="tarragonhub@gmail.com")
 COMPANY_ADDRESS = env("COMPANY_ADDRESS", default="Annex, Eldoret, Kenya")
 # International digits only, e.g. 254729678763. Leave empty to hide the button.
 WHATSAPP_NUMBER = env("WHATSAPP_NUMBER", default="")
+# Social media links (full web addresses). Leave empty to hide that icon.
+SOCIAL_FACEBOOK = env("SOCIAL_FACEBOOK", default="")
+SOCIAL_X = env("SOCIAL_X", default="")
+SOCIAL_INSTAGRAM = env("SOCIAL_INSTAGRAM", default="")
+SOCIAL_TIKTOK = env("SOCIAL_TIKTOK", default="")
+SOCIAL_YOUTUBE = env("SOCIAL_YOUTUBE", default="")
 
 # ---- Feature switches ------------------------------------------------------
 CONTACT_FORM_ENABLED = env("CONTACT_FORM_ENABLED")  # False hides the form site-wide

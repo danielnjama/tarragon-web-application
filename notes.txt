@@ -1,0 +1,4 @@
+- cover page pics moving: should be animated, duplicate the line to have same 4 images, I will provide different ones later. They should undergo a smooth transition to change from one pic to another. 
+- About us pic: 4 pics which are animated and transition smoothly giving the user a good vibe.
+- add more images to services and have them have a smooth transition from one to another in details service page. 
+- Social media buttons/icons - linking to . (facebook, x, instagram, tiktok); in the footer under; the  paragraph Dealers in crane, forklift and roller services, container sales, and logistics support across Kenya.

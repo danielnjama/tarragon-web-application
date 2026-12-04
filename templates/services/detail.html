@@ -34,8 +34,19 @@
 <section class="section">
   <div class="container article-layout">
     <article class="prose">
-      {% if service.cover_image %}
-        <img class="article-cover" src="{{ service.cover_image.url }}" alt="{{ service.cover_alt|default:service.title }}" decoding="async">
+      {% if slides %}
+        <div class="slideshow slideshow-cover" data-slideshow data-interval="5000">
+          {% for slide in slides %}
+            <img class="slide{% if forloop.first %} is-active{% endif %}" src="{{ slide.url }}" alt="{{ slide.alt }}" {% if forloop.first %}fetchpriority="high"{% else %}loading="lazy"{% endif %} decoding="async">
+          {% endfor %}
+          {% if slides|length > 1 %}
+            <button class="slide-nav slide-prev" type="button" aria-label="Previous photo"><span aria-hidden="true">&#8249;</span></button>
+            <button class="slide-nav slide-next" type="button" aria-label="Next photo"><span aria-hidden="true">&#8250;</span></button>
+            <div class="slide-dots">
+              {% for slide in slides %}<button class="slide-dot{% if forloop.first %} is-active{% endif %}" type="button" aria-label="Show photo {{ forloop.counter }}"></button>{% endfor %}
+            </div>
+          {% endif %}
+        </div>
       {% endif %}
       {% for paragraph in paragraphs %}
         <p>{{ paragraph|linebreaksbr }}</p>

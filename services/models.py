@@ -47,3 +47,24 @@ class Service(models.Model):
 
     def paragraphs(self):
         return [p.strip() for p in self.body.split("\n\n") if p.strip()]
+
+
+class ServiceImage(models.Model):
+    """Extra photos for a service. They cycle on the service page, after the cover image."""
+
+    service = models.ForeignKey(Service, on_delete=models.CASCADE, related_name="images")
+    image = models.ImageField(upload_to="services/gallery/%Y/%m/")
+    alt_text = models.CharField(max_length=160, blank=True, help_text="Describe the photo in a few words.")
+    order = models.PositiveIntegerField(default=0, help_text="Lower numbers appear first.")
+
+    class Meta:
+        ordering = ["order", "id"]
+        verbose_name = "service photo"
+        verbose_name_plural = "service photos"
+
+    def __str__(self):
+        return f"{self.service.title} photo {self.order}"
+
+    def save(self, *args, **kwargs):
+        shrink_image(self.image)
+        super().save(*args, **kwargs)

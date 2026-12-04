@@ -12,6 +12,14 @@ def site(request):
             "email": settings.COMPANY_EMAIL,
             "address": settings.COMPANY_ADDRESS,
             "whatsapp": settings.WHATSAPP_NUMBER,
+            # Each icon shows in the footer only when its link is set in .env
+            "social": {
+                "facebook": settings.SOCIAL_FACEBOOK,
+                "x": settings.SOCIAL_X,
+                "instagram": settings.SOCIAL_INSTAGRAM,
+                "tiktok": settings.SOCIAL_TIKTOK,
+                "youtube": settings.SOCIAL_YOUTUBE,
+            },
         },
         "CONTACT_FORM_ENABLED": settings.CONTACT_FORM_ENABLED,
         "CAPTCHA_ENABLED": settings.CAPTCHA_ENABLED,

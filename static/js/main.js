@@ -148,3 +148,49 @@
     }
   });
 })();
+
+// Slideshows: homepage cover, About photo and service photos.
+// Cycles the .slide images. Pauses on hover or keyboard focus. Arrows and dots are optional.
+(function () {
+  "use strict";
+  var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  document.querySelectorAll("[data-slideshow]").forEach(function (root) {
+    var slides = root.querySelectorAll(".slide");
+    if (slides.length < 2) return;
+    var dots = root.querySelectorAll(".slide-dot");
+    var interval = parseInt(root.getAttribute("data-interval"), 10) || 5000;
+    var index = 0;
+    var timer = null;
+
+    function show(n) {
+      slides[index].classList.remove("is-active");
+      if (dots.length) dots[index].classList.remove("is-active");
+      index = (n + slides.length) % slides.length;
+      slides[index].classList.add("is-active");
+      if (dots.length) dots[index].classList.add("is-active");
+    }
+    function stop() {
+      if (timer) { clearInterval(timer); timer = null; }
+    }
+    function start() {
+      if (reduceMotion) return; // people who prefer less motion see the first slide only
+      stop();
+      timer = setInterval(function () { show(index + 1); }, interval);
+    }
+
+    var prev = root.querySelector(".slide-prev");
+    var next = root.querySelector(".slide-next");
+    if (prev) prev.addEventListener("click", function () { show(index - 1); start(); });
+    if (next) next.addEventListener("click", function () { show(index + 1); start(); });
+    dots.forEach(function (dot, i) {
+      dot.addEventListener("click", function () { show(i); start(); });
+    });
+
+    root.addEventListener("mouseenter", stop);
+    root.addEventListener("mouseleave", start);
+    root.addEventListener("focusin", stop);
+    root.addEventListener("focusout", start);
+    start();
+  });
+})();
