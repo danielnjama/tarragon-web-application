@@ -224,13 +224,15 @@ p { margin: 0 0 1em; }
 .video-tile:hover .play-badge, .video-tile:focus-visible .play-badge { transform: scale(1.08); background: var(--white); }
 .play-badge svg { width: 30px; height: 30px; margin-left: 5px; fill: var(--charcoal); }
 @media (max-width: 640px) {
-  /* Phones: photo uses the full width, arrows sit over the photo's sides */
-  .lb-stage { padding: 0; }
+  /* Phones: photo uses the full width and height. Arrows move to the bottom corners,
+     in a band below the photo, so they never cover it. */
+  .lb-stage { padding: 0 0 5.5rem; }
   .lb-figure { width: 100%; }
-  .lb-figure img { width: 100%; max-width: 100%; height: auto; max-height: calc(100vh - 9rem); border-radius: 0; }
-  .lb-nav { position: absolute; top: 50%; transform: translateY(-50%); width: 46px; height: 46px; font-size: 1.8rem; }
-  .lb-prev { left: .5rem; }
-  .lb-next { right: .5rem; }
+  .lb-figure img { width: 100%; max-width: 100%; height: auto; max-height: calc(100vh - 12rem); border-radius: 0; }
+  .lb-figure .lb-caption { font-size: .9rem; margin-top: .5rem; }
+  .lb-nav { position: absolute; top: auto; bottom: 1rem; transform: none; width: 56px; height: 56px; font-size: 2rem; }
+  .lb-prev { left: 1rem; }
+  .lb-next { right: 1rem; }
   .play-badge { width: 60px; height: 60px; margin: -30px 0 0 -30px; }
 }
 
