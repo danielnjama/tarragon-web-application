@@ -224,9 +224,13 @@ p { margin: 0 0 1em; }
 .video-tile:hover .play-badge, .video-tile:focus-visible .play-badge { transform: scale(1.08); background: var(--white); }
 .play-badge svg { width: 30px; height: 30px; margin-left: 5px; fill: var(--charcoal); }
 @media (max-width: 640px) {
-  .lb-nav { width: 46px; height: 46px; font-size: 1.8rem; }
-  .lb-stage { padding: .5rem; gap: .4rem; }
-  .lb-figure img { max-height: calc(100vh - 13rem); }
+  /* Phones: photo uses the full width, arrows sit over the photo's sides */
+  .lb-stage { padding: 0; }
+  .lb-figure { width: 100%; }
+  .lb-figure img { width: 100%; max-width: 100%; height: auto; max-height: calc(100vh - 9rem); border-radius: 0; }
+  .lb-nav { position: absolute; top: 50%; transform: translateY(-50%); width: 46px; height: 46px; font-size: 1.8rem; }
+  .lb-prev { left: .5rem; }
+  .lb-next { right: .5rem; }
   .play-badge { width: 60px; height: 60px; margin: -30px 0 0 -30px; }
 }
 

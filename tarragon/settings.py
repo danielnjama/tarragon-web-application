@@ -27,6 +27,9 @@ SECRET_KEY = env("SECRET_KEY", default="insecure-dev-key-change-me")
 DEBUG = env("DEBUG")
 ALLOWED_HOSTS = env("ALLOWED_HOSTS")
 CSRF_TRUSTED_ORIGINS = env("CSRF_TRUSTED_ORIGINS")
+# YouTube refuses embedded videos (Error 153) when the page sends no referrer.
+# Django's default ("same-origin") sends none to YouTube, so this setting is needed.
+SECURE_REFERRER_POLICY = "strict-origin-when-cross-origin"
 
 # ---- Business details (shown on site, used in SEO markup) -------------------
 SITE_NAME = env("SITE_NAME", default="Tarragon Automation Hub")
