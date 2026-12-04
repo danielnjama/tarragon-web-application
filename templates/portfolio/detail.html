@@ -54,7 +54,7 @@
             {% else %}
               <figure class="gallery-item gallery-video">
                 {% if media.embed_url %}
-                  <div class="video-frame"><iframe src="{{ media.embed_url }}" title="{{ media.caption|default:project.title }}" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+                  {% include "partials/video_tile.html" with embed=media.embed_url poster=media.poster_url caption=media.caption|default:project.title %}
                 {% else %}
                   <div class="video-placeholder"><span>Video coming soon</span></div>
                 {% endif %}

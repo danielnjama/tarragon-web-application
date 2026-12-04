@@ -9,7 +9,7 @@ from core.homepool import invalidate as invalidate_homepage_pool
 from core.images import shrink_image
 from services.models import Service
 
-from .utils import video_embed_url
+from .utils import video_embed_url, video_poster_url
 
 
 class Category(models.Model):
@@ -139,6 +139,10 @@ class ProjectMedia(models.Model):
     @property
     def embed_url(self):
         return video_embed_url(self.video_url)
+
+    @property
+    def poster_url(self):
+        return video_poster_url(self.video_url)
 
 
 @receiver([post_save, post_delete], sender=Project)

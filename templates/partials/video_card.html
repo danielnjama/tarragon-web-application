@@ -1,8 +1,6 @@
 <figure class="gallery-item gallery-video">
   {% if item.embed %}
-    <div class="video-frame">
-      <iframe src="{{ item.embed }}" title="{{ item.caption }}" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
-    </div>
+    {% include "partials/video_tile.html" with embed=item.embed poster=item.poster caption=item.caption %}
   {% elif item.url %}
     <a class="video-placeholder" href="{{ item.url }}" target="_blank" rel="noopener">Watch video</a>
   {% else %}

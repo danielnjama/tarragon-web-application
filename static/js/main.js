@@ -7,88 +7,137 @@
   var nav = document.getElementById("primary-nav");
   if (toggle && nav) {
     toggle.addEventListener("click", function () {
-      var open = toggle.getAttribute("aria-expanded") === "true";
-      toggle.setAttribute("aria-expanded", String(!open));
-      nav.classList.toggle("is-open", !open);
+      var expanded = toggle.getAttribute("aria-expanded") === "true";
+      toggle.setAttribute("aria-expanded", String(!expanded));
+      nav.classList.toggle("is-open", !expanded);
     });
   }
 
-  // Photo viewer: every photo link on the page becomes part of one gallery,
-  // so the user can move between photos with the arrows, keyboard or swipe.
-  var box = document.getElementById("lightbox");
-  var triggers = Array.prototype.slice.call(document.querySelectorAll(".lightbox-trigger"));
-  if (!box || !triggers.length) return;
-
-  var img = box.querySelector("img");
-  var caption = box.querySelector(".lb-caption");
-  var counter = box.querySelector(".lb-counter");
-  var closeBtn = box.querySelector(".lb-close");
-  var prevBtn = box.querySelector(".lb-prev");
-  var nextBtn = box.querySelector(".lb-next");
-  var items = triggers.map(function (link) {
-    return { src: link.getAttribute("href"), caption: link.dataset.caption || "" };
-  });
-  var current = 0;
-  var lastFocus = null;
-  var touchStartX = null;
-
-  function show(index) {
-    current = (index + items.length) % items.length;
-    var item = items[current];
-    img.src = item.src;
-    img.alt = item.caption;
-    caption.textContent = item.caption;
-    counter.textContent = (current + 1) + " / " + items.length;
-    var single = items.length < 2;
-    prevBtn.hidden = single;
-    nextBtn.hidden = single;
-    counter.hidden = single;
+  function toArray(selector) {
+    return Array.prototype.slice.call(document.querySelectorAll(selector));
   }
 
-  function open(index) {
+  // Only one viewer (photo or video) is open at a time.
+  // They close with the Close button or the Escape key only, so a stray click never shuts them.
+  var active = null;      // the open dialog element
+  var lastFocus = null;   // where focus returns when the viewer closes
+  var photoBox = document.getElementById("lightbox");
+  var videoBox = document.getElementById("videobox");
+
+  function openDialog(dialog, focusTarget) {
     lastFocus = document.activeElement;
-    show(index);
-    box.hidden = false;
+    dialog.hidden = false;
+    active = dialog;
     document.body.classList.add("lb-open");
-    closeBtn.focus();
+    focusTarget.focus();
   }
 
-  function close() {
-    box.hidden = true;
-    img.removeAttribute("src");
+  function closeDialog() {
+    if (!active) return;
+    active.hidden = true;
+    if (active === photoBox) photoImg.removeAttribute("src");
+    if (active === videoBox) videoFrame.setAttribute("src", "about:blank"); // stops playback
+    active = null;
     document.body.classList.remove("lb-open");
-    if (lastFocus) lastFocus.focus();
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
   }
 
-  function next() { show(current + 1); }
-  function prev() { show(current - 1); }
+  // ---------- Photo viewer ----------
+  var photoImg, photoCaption, photoCounter, photoPrev, photoNext, photoClose;
+  var photoItems = [];
+  var photoIndex = 0;
 
-  triggers.forEach(function (link, index) {
-    link.addEventListener("click", function (event) {
-      event.preventDefault();
-      open(index);
+  function showPhoto(index) {
+    photoIndex = (index + photoItems.length) % photoItems.length;
+    var item = photoItems[photoIndex];
+    photoImg.src = item.src;
+    photoImg.alt = item.caption;
+    photoCaption.textContent = item.caption;
+    photoCounter.textContent = (photoIndex + 1) + " of " + photoItems.length;
+    var single = photoItems.length < 2;
+    photoPrev.hidden = single;
+    photoNext.hidden = single;
+  }
+
+  if (photoBox) {
+    var photoTriggers = toArray(".lightbox-trigger");
+    if (photoTriggers.length) {
+      photoImg = photoBox.querySelector("img");
+      photoCaption = photoBox.querySelector(".lb-caption");
+      photoCounter = photoBox.querySelector(".lb-counter");
+      photoPrev = photoBox.querySelector(".lb-prev");
+      photoNext = photoBox.querySelector(".lb-next");
+      photoClose = photoBox.querySelector(".lb-close");
+      photoItems = photoTriggers.map(function (link) {
+        return { src: link.getAttribute("href"), caption: link.dataset.caption || "" };
+      });
+
+      photoTriggers.forEach(function (link, index) {
+        link.addEventListener("click", function (event) {
+          event.preventDefault();
+          showPhoto(index);
+          openDialog(photoBox, photoClose);
+        });
+      });
+
+      photoPrev.addEventListener("click", function () { showPhoto(photoIndex - 1); });
+      photoNext.addEventListener("click", function () { showPhoto(photoIndex + 1); });
+      photoClose.addEventListener("click", closeDialog);
+
+      // Swipe left or right on phones and tablets
+      var touchStartX = null;
+      photoBox.addEventListener("touchstart", function (event) {
+        touchStartX = event.changedTouches[0].clientX;
+      }, { passive: true });
+      photoBox.addEventListener("touchend", function (event) {
+        if (touchStartX === null) return;
+        var dx = event.changedTouches[0].clientX - touchStartX;
+        touchStartX = null;
+        if (Math.abs(dx) > 50) showPhoto(photoIndex + (dx < 0 ? 1 : -1));
+      }, { passive: true });
+    }
+  }
+
+  // ---------- Video popup ----------
+  var videoFrame, videoTitle, videoClose;
+  if (videoBox) {
+    videoFrame = videoBox.querySelector("iframe");
+    videoTitle = videoBox.querySelector(".vm-title");
+    videoClose = videoBox.querySelector(".vm-close");
+
+    toArray(".video-trigger").forEach(function (button) {
+      button.addEventListener("click", function () {
+        var src = button.getAttribute("data-embed");
+        var caption = button.getAttribute("data-caption") || "Video";
+        videoFrame.title = caption;
+        videoTitle.textContent = caption;
+        videoFrame.setAttribute("src", src + (src.indexOf("?") === -1 ? "?" : "&") + "autoplay=1");
+        openDialog(videoBox, videoClose);
+      });
     });
-  });
+    videoClose.addEventListener("click", closeDialog);
+  }
 
-  closeBtn.addEventListener("click", close);
-  prevBtn.addEventListener("click", prev);
-  nextBtn.addEventListener("click", next);
-
-  // Click on the dark background (not the photo) closes the viewer
-  box.addEventListener("click", function (event) {
-    if (event.target === box || event.target.classList.contains("lb-figure")) close();
-  });
-
+  // ---------- Keyboard ----------
   document.addEventListener("keydown", function (event) {
-    if (box.hidden) return;
-    if (event.key === "Escape") close();
-    if (event.key === "ArrowRight") next();
-    if (event.key === "ArrowLeft") prev();
-    // Keep keyboard focus inside the viewer while it is open
+    if (!active) return;
+
+    if (event.key === "Escape") {
+      event.preventDefault();
+      closeDialog();
+      return;
+    }
+    if (active === photoBox) {
+      if (event.key === "ArrowRight") showPhoto(photoIndex + 1);
+      if (event.key === "ArrowLeft") showPhoto(photoIndex - 1);
+    }
+    // Keep Tab focus inside the open viewer
     if (event.key === "Tab") {
-      var focusable = [closeBtn, prevBtn, nextBtn].filter(function (el) { return !el.hidden; });
-      var first = focusable[0];
-      var last = focusable[focusable.length - 1];
+      var controls = Array.prototype.slice.call(active.querySelectorAll("button, iframe")).filter(function (el) {
+        return el.closest("[hidden]") === null;
+      });
+      var first = controls[0];
+      var last = controls[controls.length - 1];
       if (event.shiftKey && document.activeElement === first) {
         event.preventDefault();
         last.focus();
@@ -98,17 +147,4 @@
       }
     }
   });
-
-  // Swipe left/right on phones and tablets
-  box.addEventListener("touchstart", function (event) {
-    touchStartX = event.changedTouches[0].clientX;
-  }, { passive: true });
-  box.addEventListener("touchend", function (event) {
-    if (touchStartX === null) return;
-    var dx = event.changedTouches[0].clientX - touchStartX;
-    touchStartX = null;
-    if (Math.abs(dx) > 50) (dx < 0 ? next : prev)();
-  }, { passive: true });
 })();
-
-//trigger

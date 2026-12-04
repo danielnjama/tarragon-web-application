@@ -85,6 +85,7 @@ def gallery_items(category=None):
                 {
                     "kind": "video",
                     "embed": item.embed_url,
+                    "poster": item.poster_url,
                     "url": item.video_url,
                     "caption": item.caption or item.project.title,
                     "project": item.project,

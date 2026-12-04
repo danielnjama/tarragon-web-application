@@ -1,0 +1,6 @@
+{# Video tile: shows a thumbnail with a play button. The player only loads when clicked.
+   Expects: embed, poster (optional), caption #}
+<button class="video-tile video-trigger" type="button" data-embed="{{ embed }}" data-caption="{{ caption }}" aria-label="Play video: {{ caption }}">
+  {% if poster %}<img src="{{ poster }}" alt="" width="480" height="360" loading="lazy" decoding="async">{% endif %}
+  <span class="play-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+</button>
