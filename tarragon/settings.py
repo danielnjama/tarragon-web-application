@@ -11,6 +11,7 @@ env = environ.Env(
     DB_ENGINE=(str, "sqlite"),
     CONTACT_FORM_ENABLED=(bool, True),
     CAPTCHA_ENABLED=(bool, True),
+    WHITENOISE_MAX_AGE=(int, 60),
     QUOTE_RECIPIENTS=(list, []),
     HOMEPAGE_BOOKMARK_COUNT=(int, 5),
     EMAIL_BACKEND=(str, "django.core.mail.backends.console.EmailBackend"),
@@ -149,6 +150,7 @@ STORAGES = {
     # Compressed (gzip/brotli-ready) static files, served by WhiteNoise.
     "staticfiles": {"BACKEND": "whitenoise.storage.CompressedStaticFilesStorage"},
 }
+
 
 # Uploaded photos. On cPanel point MEDIA_ROOT at public_html/media so Apache
 # serves files directly (fast, cacheable). See deploy/DEPLOY.md.
